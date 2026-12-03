@@ -164,6 +164,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
 .ded{font-size:19px;background:#fff;border-radius:20px;padding:18px 20px;border-left:6px solid var(--pink2);margin:0 0 20px}
 .play{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;text-decoration:none;border-radius:999px;padding:13px 26px;font-weight:600;min-height:48px}
 .play svg{width:18px;height:18px;fill:#fff}
+.yt{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 12px 28px #4a233333;background:#2a1a22}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytl{display:inline-block;margin-top:10px;color:var(--pink);font-size:15px}
 @media(max-width:640px){.song{grid-template-columns:1fr;text-align:center}.vinyl{width:200px;margin:0 auto}}
 /* carta */
 .letter{max-width:680px;margin:0 auto;background:#fff;border-radius:6px 6px 24px 24px;padding:clamp(24px,5vw,48px);box-shadow:0 14px 34px #e8457a22;background-image:repeating-linear-gradient(transparent 0 33px,#ffd6e4 33px 34px);line-height:34px;font-size:18px;position:relative}
@@ -207,7 +210,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
       <h3>Mi Bendición</h3>
       <p class="by">Juan Luis Guerra 4.40</p>
       <p class="ded">Mi vida, esta canción te la dedico porque dice lo que yo siento cada vez que te miro: que tenerte en mi vida es la bendición más grande que Dios me ha dado. Escúchala pensando en mí, porque cada nota te la estoy cantando yo.</p>
-      <a class="play" href="https://www.youtube.com/results?search_query=Juan+Luis+Guerra+Mi+Bendicion" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Escucharla en YouTube</a>
+      <div class="yt"><iframe id="ytf" title="Mi Bendición - Juan Luis Guerra" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <a class="ytl" href="https://www.youtube.com/watch?v=LakJahiBl2Y" target="_blank" rel="noopener">¿No suena? Ábrela en YouTube</a>
     </div>
   </div>
 </div></section>
@@ -291,6 +295,7 @@ opts.addEventListener('click',e=>{
     b.classList.add('ok');
     msg.textContent=cur.all?'¡Siempre tú! Te amo.':'¡Correcto! Sabía que lo sabías.';
     if(!open.includes(cur.id)){open.push(cur.id);save()}
+    if(cur.id==='s-song'){const f=$('ytf');if(!f.src)f.src='https://www.youtube-nocookie.com/embed/LakJahiBl2Y?autoplay=1&rel=0&playsinline=1'}
     setTimeout(()=>{modal.hidden=true;render();requestAnimationFrame(()=>$(cur.id).scrollIntoView({behavior:'smooth',block:'start'}))},1100);
   }else{
     b.classList.add('no');b.disabled=true;
