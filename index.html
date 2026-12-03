@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Arabeysi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, juguetón, íntimo. IDEA: un álbum-regalo con candaditos que se abren con preguntas.
+   PICTURE: capibaras enamorados entre corazones. COLOUR: rosa pastel, rosa intenso, café capibara.
+   TYPE: Dancing Script para títulos, Fredoka para el texto. LAYOUT: portada, tarjetas con candado, secciones que se revelan. */
+:root{color-scheme:light;--bg:#ffdbe8;--bg2:#ffc8dc;--ink:#4a2333;--soft:#7a4a5c;--pink:#e8457a;--pink2:#ff8fb3;--paper:#fff6f9;--capy:#b27a4e;--capy2:#8f5f3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Fredoka,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.script{font-family:"Dancing Script",cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.band{position:relative;padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.6-9.1A5.6 5.6 0 0 1 12 6.1a5.6 5.6 0 0 1 9.6 5.8C19.2 16.4 12 21 12 21z"/></symbol>
+    <symbol id="capy" viewBox="0 0 120 92">
+      <ellipse cx="62" cy="86" rx="46" ry="5" fill="#000" opacity=".08"/>
+      <rect x="34" y="66" width="10" height="18" rx="5" fill="#8f5f3b"/>
+      <rect x="86" y="66" width="10" height="18" rx="5" fill="#8f5f3b"/>
+      <ellipse cx="66" cy="54" rx="44" ry="28" fill="#b27a4e"/>
+      <path d="M40 34 Q66 26 100 38" stroke="#c99568" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+      <rect x="46" y="66" width="10" height="18" rx="5" fill="#a06d45"/>
+      <rect x="98" y="64" width="10" height="18" rx="5" fill="#a06d45"/>
+      <path d="M10 42 Q10 20 34 18 L52 20 Q66 24 64 44 Q62 60 40 60 L22 60 Q10 58 10 42Z" fill="#c08a5c"/>
+      <ellipse cx="50" cy="18" rx="6" ry="5" fill="#8f5f3b"/>
+      <path d="M8 38 Q8 30 16 30 Q22 30 22 40 L22 52 Q20 58 14 58 Q8 56 8 48Z" fill="#8f5f3b"/>
+      <ellipse cx="13" cy="38" rx="2.2" ry="1.6" fill="#3a2214"/>
+      <circle cx="36" cy="34" r="3.2" fill="#2b1a10"/>
+      <circle cx="37" cy="33" r="1" fill="#fff"/>
+      <circle cx="36" cy="46" r="4.5" fill="#ff9bb8" opacity=".75"/>
+      <path d="M16 52 Q20 55 24 52" stroke="#3a2214" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="floaty" aria-hidden="true"></div>
+<style>
+#floaty{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#floaty svg{position:absolute;bottom:-40px;fill:var(--pink2);opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+</style>
+
+<!-- PORTADA -->
+<header class="band hero">
+<style>
+.hero{min-height:88vh;display:grid;align-items:center;background:radial-gradient(circle at 75% 40%,#fff0f5 0,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;width:100%}
+.only{display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--pink);border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px;box-shadow:0 4px 14px #e8457a22}
+.only svg{width:16px;height:16px;fill:var(--pink)}
+.hero h1{font-size:clamp(56px,9vw,104px);color:var(--pink);margin:18px 0 12px}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:30em;margin:0 0 26px;color:var(--soft)}
+.hero p b{color:var(--ink)}
+.cta{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:600;box-shadow:0 8px 22px #e8457a55;min-height:48px;transition:transform .2s}
+.cta:hover{transform:translateY(-2px) scale(1.03)}
+.scene{position:relative;aspect-ratio:1/0.85;width:100%}
+.scene .disc{position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0,#ffe6ef 45%,#ffc2d7 100%);box-shadow:inset 0 -14px 0 #ffb3cc,0 20px 40px #e8457a22}
+.scene .c1{position:absolute;left:6%;bottom:14%;width:50%}
+.scene .c2{position:absolute;right:6%;bottom:14%;width:46%;transform:scaleX(-1)}
+.scene .big{position:absolute;left:50%;top:6%;width:30%;transform:translateX(-50%);fill:var(--pink);filter:drop-shadow(0 8px 12px #e8457a55);animation:beat 1.6s ease-in-out infinite}
+.scene .s{position:absolute;fill:var(--pink2)}
+@keyframes beat{0%,100%{transform:translateX(-50%) scale(1)}15%{transform:translateX(-50%) scale(1.1)}30%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.07)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero{min-height:auto}}
+</style>
+<div class="wrap">
+  <div>
+    <span class="only"><svg><use href="#heart"/></svg> Solo para ti</span>
+    <h1>Para Arabeysi</h1>
+    <p>Esta página es <b>única y exclusivamente para ti, Arabeysi Luna Corporan</b>. Aquí guardé algunas cosas que quiero que veas, pero cada una tiene su candadito: para abrirla tienes que responder una pregunta sobre mí.</p>
+    <button class="cta" id="go">Empezar</button>
+  </div>
+  <div class="scene" aria-label="Dos capibaras enamorados bajo un corazón">
+    <div class="disc"></div>
+    <svg class="s" style="left:10%;top:14%;width:9%"><use href="#heart"/></svg>
+    <svg class="s" style="right:12%;top:20%;width:7%"><use href="#heart"/></svg>
+    <svg class="s" style="left:22%;top:38%;width:5%"><use href="#heart"/></svg>
+    <svg class="s" style="right:26%;top:44%;width:5%"><use href="#heart"/></svg>
+    <svg class="big" viewBox="0 0 24 24"><use href="#heart"/></svg>
+    <svg class="c1" viewBox="0 0 120 92"><use href="#capy"/></svg>
+    <svg class="c2" viewBox="0 0 120 92"><use href="#capy"/></svg>
+  </div>
+</div>
+</header>
+
+<!-- CANDADOS -->
+<section class="band" id="locks">
+<style>
+#locks{background:var(--paper)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
+.head h2{font-size:clamp(38px,5vw,52px);color:var(--pink)}
+.prog{font-weight:600;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.card{position:relative;border:0;text-align:left;background:var(--bg);border-radius:24px;padding:22px 20px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);box-shadow:0 6px 0 var(--bg2);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .ic{width:62px;height:48px}
+.card h3{margin:10px 0 4px;font-size:21px}
+.card small{color:var(--soft);font-size:15px}
+.card .lk{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--pink)}
+.card.open{background:#ffe9f1;box-shadow:0 6px 0 var(--pink2)}
+.card .lk svg{width:20px;height:20px}
+</style>
+<div class="wrap">
+  <div class="head"><h2>Tus sorpresas</h2><span class="prog" id="prog">0 de 4 abiertas</span></div>
+  <div class="grid" id="grid"></div>
+</div>
+</section>
+
+<!-- PREGUNTA -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="qt" hidden>
+<style>
+#modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#4a233366;backdrop-filter:blur(3px)}
+#modal[hidden]{display:none}
+.box{background:var(--paper);border-radius:28px;padding:28px 24px 24px;width:min(460px,100%);text-align:center;box-shadow:0 20px 50px #4a233355}
+.box svg.cp{width:110px;height:84px}
+.box .tag{color:var(--pink);font-weight:600;font-size:15px}
+.box h3{font-size:24px;margin:6px 0 18px;line-height:1.25}
+.opts{display:grid;gap:10px}
+.opts button{border:2px solid var(--bg2);background:#fff;border-radius:16px;padding:12px;font-size:17px;min-height:48px;color:var(--ink);transition:background .15s}
+.opts button:hover{background:var(--bg)}
+.opts button.ok{background:var(--pink);border-color:var(--pink);color:#fff}
+.opts button.no{background:#f3e3e8;color:#a88;border-color:#f3e3e8}
+.msg{min-height:26px;margin:14px 0 4px;font-weight:600;color:var(--pink)}
+.close{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+</style>
+<div class="box" id="box">
+  <svg class="cp" viewBox="0 0 120 92"><use href="#capy"/></svg>
+  <div class="tag" id="qtag"></div>
+  <h3 id="qt"></h3>
+  <div class="opts" id="opts"></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <button class="close" id="cls">Volver</button>
+</div>
+</div>
+
+<main id="content">
+<style>
+.sec{display:none;scroll-margin-top:16px}
+.sec.show{display:block;animation:pop .6s ease}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}}
+.sec h2{font-size:clamp(40px,6vw,60px);color:var(--pink);margin-bottom:18px}
+.sec:nth-child(even){background:var(--paper)}
+.back{display:block;margin:28px auto 0;background:#fff;color:var(--pink);border:2px solid var(--pink2);border-radius:999px;padding:10px 22px;font-weight:600;min-height:44px}
+.sample{font-size:13px;color:var(--soft);font-style:italic;margin-top:12px}
+/* canción */
+.song{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center}
+.vinyl{aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#2a1a22 0 3px,#3a2430 3px 6px);display:grid;place-items:center;box-shadow:0 14px 30px #4a233344;animation:spin 6s linear infinite}
+.vinyl div{width:40%;aspect-ratio:1;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.vinyl svg{width:50%;fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song h3{font-size:30px;margin:0}.song .by{color:var(--soft);margin:0 0 14px}
+.ded{font-size:19px;background:#fff;border-radius:20px;padding:18px 20px;border-left:6px solid var(--pink2);margin:0 0 20px}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;text-decoration:none;border-radius:999px;padding:13px 26px;font-weight:600;min-height:48px}
+.play svg{width:18px;height:18px;fill:#fff}
+@media(max-width:640px){.song{grid-template-columns:1fr;text-align:center}.vinyl{width:200px;margin:0 auto}}
+/* carta */
+.letter{max-width:680px;margin:0 auto;background:#fff;border-radius:6px 6px 24px 24px;padding:clamp(24px,5vw,48px);box-shadow:0 14px 34px #e8457a22;background-image:repeating-linear-gradient(transparent 0 33px,#ffd6e4 33px 34px);line-height:34px;font-size:18px;position:relative}
+.letter .script{font-size:32px;color:var(--pink);margin-bottom:10px}
+.letter .sign{font-family:"Dancing Script",cursive;font-size:28px;color:var(--pink);text-align:right;margin-top:16px}
+.letter .stamp{position:absolute;top:-18px;right:20px;width:54px;fill:var(--pink)}
+/* razones */
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.flip{perspective:900px;border:0;background:none;padding:0;height:190px}
+.flip.last{grid-column:1/-1;height:220px}
+.flip.last .f{font-size:36px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;padding:16px;backface-visibility:hidden;text-align:center}
+.flip .f{background:var(--pink);color:#fff;font-family:"Dancing Script",cursive;font-size:30px}
+.flip .f span{display:block;font:500 14px Fredoka,sans-serif;opacity:.85}
+.flip .b{background:#fff;color:var(--ink);transform:rotateY(180deg);font-size:17px;box-shadow:inset 0 0 0 3px var(--bg2)}
+/* fotos */
+.beauty{font-size:clamp(26px,3.6vw,38px);text-align:center;margin:0 auto 26px;max-width:24em;color:var(--ink)}
+.beauty b{color:var(--pink)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.ph{margin:0;background:#fff;padding:10px 10px 14px;border-radius:10px;box-shadow:0 10px 24px #4a233322;transform:rotate(var(--r))}
+.ph .pic{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#ffe3ec,#ffc2d7);display:grid;place-items:center;overflow:hidden}
+.ph .pic img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.ph .pic svg{width:60%}
+.ph figcaption{font-family:"Dancing Script",cursive;font-size:22px;text-align:center;color:var(--pink);margin-top:6px}
+/* final */
+.final{display:none;text-align:center;background:var(--pink);color:#fff}
+.final.show{display:block}
+.final h2{color:#fff;font-size:clamp(44px,7vw,72px)}
+.final p{font-size:19px;max-width:32em;margin:12px auto 0}
+.final .row{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.final .row svg{width:90px;height:70px}
+</style>
+
+<section class="band sec" id="s-song"><div class="wrap">
+  <h2>Nuestra canción</h2>
+  <div class="song">
+    <div class="vinyl"><div><svg viewBox="0 0 24 24"><use href="#heart"/></svg></div></div>
+    <div>
+      <h3>Mi Bendición</h3>
+      <p class="by">Juan Luis Guerra 4.40</p>
+      <p class="ded">Mi vida, esta canción te la dedico porque dice lo que yo siento cada vez que te miro: que tenerte en mi vida es la bendición más grande que Dios me ha dado. Escúchala pensando en mí, porque cada nota te la estoy cantando yo.</p>
+      <a class="play" href="https://www.youtube.com/results?search_query=Juan+Luis+Guerra+Mi+Bendicion" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Escucharla en YouTube</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="s-letter"><div class="wrap">
+  <h2>Mi carta para ti</h2>
+  <div class="letter">
+    <svg class="stamp" viewBox="0 0 24 24"><use href="#heart"/></svg>
+    <div class="script">Holis mi reina,</div>
+    <p style="margin:0 0 34px">este tipo de cosas te pasan por juntarte con un programador 😂😂. Quiero que sepas que tú eres lo más importante y bello en mi vida, pero antes de decirte y recordarte todo eso de corazón, quiero pedirte perdón. Perdón, mi vida, por últimamente haberte descuidado; perdón por no ser ese hombre perfecto que tú necesitas, que te dé amor y que te añoñe un millón de veces al día; perdón por no siempre poder estar ahí para ti; perdón una y mil veces por hacerte sentir mal, tú sabes que eso me parte en mil pedazos, verte triste, y más si es por mí; perdón, mi vida, por ser a veces tan idiota y no entender que mi único trabajo es estar siempre para ti; perdón, mi vida, por descuidarte. Quiero que sepas y recuerdes que te amo con toda mi vida, y esto mismo es una prueba de eso: esto es un recordatorio de lo mucho que yo te amo y lo mucho que tú significas para mí. Tú lit eres mi inspiración, mi ejemplo, tú lo eres todo para mí, mami, y tú sabes que es así; ya yo ni veo si no es a través de tus ojos. Yo nunca me imaginé con miopía y, mira qué irónico, ahora no puedo vivir sin ella. Tú eres ese porqué, tú eres esa razón, tú eres esa definición, tú lo eres todo en la vida, mi amor. Tú eres el vivo y claro ejemplo de que si te propones algo lo puedes lograr; tú eres un alma de Dios que me ha enseñado más de mil cosas nuevas; tú eres eso que yo quiero ser; tú eres esa persona que los niños dicen que quieren ser cuando sean grandes. Tú eres tanto que ya ni se basa en lo que eres, es que tú significas y eres tanto que ya por defecto yo sé lo que vas a ser: vas a ser una excelente madre, excelente esposa, excelente empresaria, excelente psicóloga. Baby, tú vas a ser y eres buena en todo lo que te propones, mi reina. Eso es lo que yo pienso y creo de ti, tú lo eres todo para mí. Por eso, mi amorcito preciosa, te quiero pedir perdón una y mil veces por ser un idiota que no sabe qué hacer a veces, pero créeme que este idiota te ama con toda su vida ❤️</p>
+    <p style="margin:0">Y nada, mi amor, solo es para recordarte que te amo demasiado y que, plis, nunca sientas que estás sola, porque no lo estás: yo muevo sol, cielo, mar y tierra desde el momento en que me necesitas, porque yo te amo a ti con locura, y eso es 100 %. Yo siempre te he dicho que no tengo una definición de lo que es el amor, pero créeme que si lo que tú y yo sentimos y tenemos no es amor en su máxima expresión, bueeeeeeeeeeno, pues nosotros creamos una forma de amar pura, porque lo que yo siento por ti es algo que no se puede explicar. Te amo con toda mi alma, mi reina bella ❤️💗</p>
+    <div class="sign">Con mucho amor, Gabu</div>
+  </div>
+</div></section>
+
+<section class="band sec" id="s-reasons"><div class="wrap">
+  <h2>Razones por las que te amo</h2>
+  <div class="reasons" id="reasons"></div>
+  <p class="sample">Toca cada corazón para descubrir la razón.</p>
+</div></section>
+
+<section class="band sec" id="s-photos"><div class="wrap">
+  <h2>Lo más bonito que he visto</h2>
+  <p class="beauty">Para que veas <b>lo hermosa que eres</b>.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band final" id="final"><div class="wrap">
+  <h2>¡Lo abriste todo!</h2>
+  <p>Sabía que me conocías, mi reina. Gracias por ser mi bendición, mi alegría y mi lugar favorito en el mundo. Te amo.</p>
+  <div class="row"><svg viewBox="0 0 120 92"><use href="#capy"/></svg><svg viewBox="0 0 120 92" style="transform:scaleX(-1)"><use href="#capy"/></svg></div>
+</div></section>
+</main>
+
+<footer class="band" style="text-align:center;color:var(--soft);font-size:15px;background:var(--bg2)">
+  <div class="wrap">Hecho con amor, única y exclusivamente para Arabeysi Luna Corporan.</div>
+</footer>
+
+<script>
+{
+const H='<svg viewBox="0 0 24 24"><use href="#heart"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" fill="#e8457a"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+const S=[
+ {id:'s-song',t:'Nuestra canción',d:'Una canción que te dedico',q:'¿Cuál es mi comida favorita?',o:['Pizza','Hamburguesa','Sushi'],a:'Pizza'},
+ {id:'s-letter',t:'Mi carta',d:'Lo que te escribí',q:'¿Cuál es mi color favorito?',o:['Negro','Azul','Rojo'],a:'Negro'},
+ {id:'s-reasons',t:'Razones por las que te amo',d:'Corazones que se voltean',q:'¿Cómo se llama mi perro?',o:['Pirata','Rocky','Max'],a:'Pirata'},
+ {id:'s-photos',t:'Lo hermosa que eres',d:'Solo fotos tuyas',q:'¿Qué es lo que más amo?',o:['Tú','Tú','Tú'],a:'Tú',all:true}
+];
+const R=['Por lo increíble y maravillosa que eres','Por lo genial que haces que me sienta','Por lo lindo que me tratas','Por lo bella que eres','Por lo tan buena que eres, con tu mamá, tu hermana, absolutamente todo el que te caiga bien (poca gente)','Por lo afortunado que soy de tenerte','Por último, por absolutamente todo tú: lo bueno, lo malo, lo regular, absolutamente todo. Yo amo cada base y cada fase tuya, te amo con locura y de verdad que sin ti no podría seguir'];
+const FOTOS=Array.from({length:13},(_,i)=>`fotos/foto${String(i+1).padStart(2,'0')}.jpg`);
+let open=[];
+try{localStorage.removeItem('arab-open')}catch(e){}
+const save=()=>{};
+const $=id=>document.getElementById(id);
+const grid=$('grid'),modal=$('modal'),opts=$('opts'),msg=$('msg');
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+function render(){
+  grid.innerHTML=S.map((s,i)=>{const o=open.includes(s.id);return `<button class="card${o?' open':''}" data-i="${i}">
+   <span class="lk">${o?'<svg viewBox="0 0 24 24" fill="#e8457a"><use href="#heart"/></svg>':LOCK}</span>
+   <svg class="ic" viewBox="0 0 120 92"><use href="#capy"/></svg>
+   <span><h3>${s.t}</h3><small>${o?'Abierta: toca para verla':'Responde para abrir'}</small></span></button>`}).join('');
+  S.forEach(s=>$(s.id).classList.toggle('show',open.includes(s.id)));
+  open.forEach(id=>$('content').insertBefore($(id),$('final')));
+  $('prog').textContent=`${open.length} de 4 abiertas`;
+  $('final').classList.toggle('show',open.length===4);
+}
+let cur=null;
+function ask(i){
+  cur=S[i];
+  if(open.includes(cur.id)){$(cur.id).scrollIntoView({behavior:'smooth'});return}
+  $('qtag').textContent='Para abrir: '+cur.t;
+  $('qt').textContent=cur.q;msg.textContent='';
+  const list=cur.all?cur.o:shuffle(cur.o);
+  opts.innerHTML=list.map(o=>`<button type="button">${o}</button>`).join('');
+  modal.hidden=false;opts.querySelector('button').focus();
+}
+opts.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.textContent===cur.a){
+    b.classList.add('ok');
+    msg.textContent=cur.all?'¡Siempre tú! Te amo.':'¡Correcto! Sabía que lo sabías.';
+    if(!open.includes(cur.id)){open.push(cur.id);save()}
+    setTimeout(()=>{modal.hidden=true;render();requestAnimationFrame(()=>$(cur.id).scrollIntoView({behavior:'smooth',block:'start'}))},1100);
+  }else{
+    b.classList.add('no');b.disabled=true;
+    msg.textContent='Ay, no… ¡inténtalo otra vez!';
+    const bx=$('box');bx.classList.remove('shake');void bx.offsetWidth;bx.classList.add('shake');
+  }
+});
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)ask(+c.dataset.i)});
+$('cls').onclick=()=>{modal.hidden=true};
+modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
+$('go').onclick=()=>$('locks').scrollIntoView({behavior:'smooth'});
+S.forEach(s=>{const b=document.createElement('button');b.className='back';b.type='button';b.textContent='Volver a mis sorpresas';b.onclick=()=>$('locks').scrollIntoView({behavior:'smooth'});$(s.id).querySelector('.wrap').appendChild(b)});
+
+$('reasons').innerHTML=R.map((r,i)=>`<button class="flip${i===R.length-1?' last':''}" type="button" aria-label="Razón ${i+1}"><div class="in"><div class="f"><div>${i===R.length-1?'Y por último…':i+1}<span>toca aquí</span></div></div><div class="b">${r}</div></div></button>`).join('');
+$('reasons').addEventListener('click',e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')});
+
+const rot=[-3,2,-1.5,3,-2,1.5];
+const CAP=['Preciosa','Mi reina','Hermosa','Mi bendición','Mi amor','Perfecta','Mi vida','Bellísima','Mi cielo','Única','Mi todo','Divina','Mi luna'];
+$('gal').innerHTML=FOTOS.map((f,i)=>`<figure class="ph" style="--r:${rot[i%6]}deg"><div class="pic"><img loading="lazy" alt="Mi reina" src="${f}"></div><figcaption>${CAP[i]}</figcaption></figure>`).join('');
+
+const fl=$('floaty');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  fl.innerHTML=Array.from({length:16},()=>{const s=12+Math.random()*22;return `<svg style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s" viewBox="0 0 24 24"><use href="#heart"/></svg>`}).join('');
+}
+render();
+}
+</script>
+</body>
+</html>
